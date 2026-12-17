@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>QuickDrop — Delivery in Minutes</title>
+  <title>Quick On Door — Delivery in Minutes</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0c831f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,34 +12,33 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Phone Login Screen -->
   <section id="loginScreen" class="login-screen">
     <div class="login-hero">
-      <div class="hero-pill">⚡ Blink-Fast Local Delivery</div>
-      <h1 class="hero-brand">Quick<span>Drop</span></h1>
-      <p class="hero-sub">Groceries, snacks, dairy &amp; daily essentials delivered right to your doorstep.</p>
+      <div class="hero-pill">⚡ Superfast Doorstep Delivery</div>
+      <h1 class="hero-brand">Quick On <span>Door</span></h1>
+      <p class="hero-sub">Fresh groceries, hot fast food, dairy, snacks &amp; daily essentials delivered right to your doorstep in minutes.</p>
       <div class="hero-badges">
-        <span>🥦 Fresh Daily</span>
-        <span>🚀 Live Tracking</span>
-        <span>📍 Local Stores</span>
+        <span>📸 Real Product Photos</span>
+        <span>🔔 Live Alerts</span>
+        <span>📈 Margin Tracker</span>
       </div>
     </div>
 
     <div class="login-card">
       <h2>Sign in with Mobile</h2>
-      <p class="login-hint">Enter your 10-digit Indian mobile number to continue</p>
+      <p class="login-hint">Enter your 10-digit Indian mobile number to start shopping</p>
 
-      <form id="loginForm" class="login-form">
+      <form id="loginForm" class="login-form" novalidate>
         <div class="phone-input-group">
           <span class="country-code">🇮🇳 +91</span>
           <input
             id="phoneInput"
             type="tel"
             inputmode="numeric"
-            maxlength="10"
+            maxlength="14"
             placeholder="9876543210"
             autocomplete="tel-national"
             required
@@ -55,26 +54,28 @@
         />
 
         <button type="submit" id="loginSubmitBtn" class="btn-primary btn-full">
-          Continue to QuickDrop →
+          Continue to Quick On Door →
         </button>
       </form>
     </div>
   </section>
 
-  <!-- Main Storefront App -->
+  <!-- Main Storefront -->
   <div id="appShell" class="app-shell hidden">
-    <!-- Top Sticky Header -->
     <header class="topbar">
       <div class="topbar-inner">
-        <div id="brandTapZone" class="brand-zone" title="QuickDrop">
+        <div id="brandTapZone" class="brand-zone" title="Quick On Door">
           <div class="brand-mark">⚡</div>
           <div class="brand-text-wrap">
-            <div class="brand-title">Quick<span>Drop</span></div>
+            <div class="brand-title">Quick On <span>Door</span></div>
             <div class="delivery-eta">Delivery in <strong>10–15 mins</strong></div>
           </div>
         </div>
 
         <div class="topbar-actions">
+          <button id="notifBtn" type="button" class="chip-btn" title="Notifications">
+            🔔 <span id="notifBadge" class="notif-count">0</span>
+          </button>
           <button id="ordersBtn" type="button" class="chip-btn">
             📦 Orders <span id="activeOrderDot" class="dot hidden"></span>
           </button>
@@ -84,37 +85,33 @@
         </div>
       </div>
 
-      <!-- Search Input -->
       <div class="search-wrap">
         <div class="search-box">
           <span class="search-icon">🔍</span>
           <input
             id="searchInput"
             type="search"
-            placeholder="Search milk, atta, chips, veggies, cold drinks..."
+            placeholder="Search burger, momos, milk, bread, chips, atta..."
             autocomplete="off"
           />
           <button id="clearSearchBtn" type="button" class="clear-search hidden" aria-label="Clear search">✕</button>
         </div>
       </div>
 
-      <!-- Category Pills -->
       <nav id="categoryBar" class="category-bar" aria-label="Categories"></nav>
     </header>
 
-    <!-- Promo Banner -->
     <section class="promo-strip">
       <div class="promo-card">
         <div>
-          <span class="promo-tag">LOCAL SUPER-SAVER</span>
-          <h3>Fresh &amp; Fast Essentials</h3>
-          <p>Tap + to add items • Track live order status in real time</p>
+          <span class="promo-tag">QUICK ON DOOR EXPRESS</span>
+          <h3>Fresh Essentials &amp; Fast Food</h3>
+          <p>Real photos, live order notifications &amp; owner profit panel</p>
         </div>
-        <div class="promo-emoji">🛒</div>
+        <div class="promo-badge-box">10–15m</div>
       </div>
     </section>
 
-    <!-- Live Order Banner (Shown when active order exists) -->
     <section id="liveOrderStrip" class="live-order-strip hidden">
       <div class="live-order-card" id="openOrdersFromBanner">
         <div class="live-pulse-wrap">
@@ -128,7 +125,6 @@
       </div>
     </section>
 
-    <!-- Catalog Grid -->
     <main class="catalog-main">
       <div class="section-head">
         <h2 id="catalogHeading">All Products</h2>
@@ -137,7 +133,6 @@
       <div id="productGrid" class="product-grid"></div>
     </main>
 
-    <!-- Floating Bottom Cart Bar -->
     <div id="floatingCartBar" class="floating-cart-wrap hidden">
       <button id="openCartBtn" type="button" class="floating-cart-bar">
         <div class="cart-left">
@@ -155,7 +150,21 @@
     </div>
   </div>
 
-  <!-- Cart & Checkout Drawer / Modal -->
+  <!-- Notifications Modal -->
+  <div id="notifModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+    <div class="modal-sheet compact-sheet">
+      <div class="modal-header">
+        <h3 id="notifModalTitle">🔔 Notifications</h3>
+        <div class="admin-head-actions">
+          <button id="enableBrowserNotifBtn" type="button" class="chip-btn">Allow Alert</button>
+          <button id="closeNotifBtn" type="button" class="icon-close" aria-label="Close notifications">✕</button>
+        </div>
+      </div>
+      <div id="notifList" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
   <div id="cartModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -196,7 +205,7 @@
     </div>
   </div>
 
-  <!-- Orders & Live Tracking Modal -->
+  <!-- Orders Modal -->
   <div id="ordersModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ordersModalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -216,7 +225,7 @@
       </div>
       <div class="modal-body account-body">
         <div class="account-card">
-          <div id="accountNameText" class="account-name">QuickDrop Member</div>
+          <div id="accountNameText" class="account-name">Quick On Door Customer</div>
           <div id="accountPhoneText" class="account-phone">+91</div>
         </div>
         <button id="logoutBtn" type="button" class="btn-danger btn-full">Switch Number / Log Out</button>
@@ -224,7 +233,7 @@
     </div>
   </div>
 
-  <!-- Secret PIN Modal (PIN: 8285) -->
+  <!-- PIN Modal (8285) -->
   <div id="pinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="modal-sheet compact-sheet">
       <div class="modal-header">
@@ -247,13 +256,13 @@
     </div>
   </div>
 
-  <!-- Hidden Owner Admin Panel -->
+  <!-- Hidden Owner Admin Modal -->
   <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
     <div class="modal-sheet admin-sheet">
       <div class="modal-header">
         <div>
-          <h3 id="adminModalTitle">🛠️ QuickDrop Owner Admin</h3>
-          <span class="admin-sub">Live Firestore Catalog &amp; Order Control</span>
+          <h3 id="adminModalTitle">🛠️ Quick On Door Owner Admin</h3>
+          <span class="admin-sub">Catalog, Orders &amp; Daily Profit Tracker</span>
         </div>
         <div class="admin-head-actions">
           <button id="lockAdminBtn" type="button" class="chip-btn danger-chip">Lock</button>
@@ -264,6 +273,7 @@
       <div class="admin-tabs">
         <button id="tabOrders" type="button" class="admin-tab active">Live Orders</button>
         <button id="tabProducts" type="button" class="admin-tab">Add / Manage Items</button>
+        <button id="tabStats" type="button" class="admin-tab">Today &amp; Profit</button>
       </div>
 
       <div id="adminOrdersView" class="modal-body admin-body"></div>
@@ -271,14 +281,15 @@
       <div id="adminProductsView" class="modal-body admin-body hidden">
         <form id="addProductForm" class="admin-form">
           <h4>Add New Product</h4>
-          <input id="prodName" type="text" placeholder="Product name (e.g. Amul Taaza Milk 500ml)" required />
+          <input id="prodName" type="text" placeholder="Product name (e.g. Crispy Burger / Paneer Momos)" required />
           <div class="two-col">
-            <input id="prodPrice" type="number" min="1" step="1" placeholder="Price (₹)" required />
-            <input id="prodMrp" type="number" min="1" step="1" placeholder="MRP (₹)" />
+            <input id="prodPrice" type="number" min="1" step="1" placeholder="Selling Price (₹)" required />
+            <input id="prodMrp" type="number" min="1" step="1" placeholder="Cost / MRP (₹)" />
           </div>
           <div class="two-col">
-            <input id="prodUnit" type="text" placeholder="Unit (e.g. 500 ml, 1 kg)" required />
+            <input id="prodUnit" type="text" placeholder="Unit (e.g. 1 pc, 8 pcs, 500 ml)" required />
             <select id="prodCategory">
+              <option value="Fast Food">Fast Food</option>
               <option value="Dairy & Bread">Dairy &amp; Bread</option>
               <option value="Fruits & Veggies">Fruits &amp; Veggies</option>
               <option value="Snacks & Munchies">Snacks &amp; Munchies</option>
@@ -287,9 +298,10 @@
               <option value="Daily Essentials">Daily Essentials</option>
             </select>
           </div>
+          <input id="prodImage" type="url" placeholder="Real photo URL (optional — real food/store photo auto-set)" />
           <div class="two-col">
-            <input id="prodEmoji" type="text" maxlength="4" placeholder="Emoji (e.g. 🥛)" value="🛒" />
-            <input id="prodBadge" type="text" placeholder="Tag (e.g. 12 MINS)" value="12 MINS" />
+            <input id="prodBadge" type="text" placeholder="Tag (e.g. HOT / 12 MINS)" value="12 MINS" />
+            <input id="prodEmoji" type="text" maxlength="4" placeholder="Short tag" value="QD" />
           </div>
           <button type="submit" class="btn-primary btn-full">+ Publish Product</button>
         </form>
@@ -297,6 +309,8 @@
         <h4 class="admin-list-title">Store Catalog Items</h4>
         <div id="adminProductList" class="admin-product-list"></div>
       </div>
+
+      <div id="adminStatsView" class="modal-body admin-body hidden"></div>
     </div>
   </div>
 
